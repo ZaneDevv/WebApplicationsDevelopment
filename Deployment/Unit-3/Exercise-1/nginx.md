@@ -27,4 +27,34 @@ Now we run the following command to see the ports
 sudo ss -tlpn | grep -E '80|:8080'
 ```
 
-![Checking ports](./images/port.png)
+![Checking ports](./images/ports.png)
+
+Furthermore, in the file /etc/nginx/sites-available/default, we will see something like:
+
+```
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+}
+```
+
+By reading it, we can understand that this part is reading the port 80. Hence, we can modify it to make the server read another port. In my case, I will listen to the port 8080.
+
+![Changing the port to listen](./images/listen_to_port.png)
+
+Now, we must verify if the configuration was properly set by running the command:
+
+```sh
+sudo nginx -t
+```
+
+![Verifying configuration](./images/verify.png)
+
+Then, let us restart the service.
+
+```sh
+sudo systemctl restart nginx
+sudo systemctl status nginx
+```
+
+![Restarting NGINX](./images/restart_nginx.png)
