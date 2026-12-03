@@ -58,3 +58,7 @@ sudo systemctl status nginx
 ```
 
 ![Restarting NGINX](./images/restart_nginx.png)
+
+Now we can finally go back to our machine and access to the desired page:
+
+![Checking page](./images/result_nginx.png)

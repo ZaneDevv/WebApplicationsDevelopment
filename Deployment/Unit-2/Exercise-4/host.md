@@ -15,7 +15,7 @@ Now, we need to ensure that the directory has que permissions enough for the tas
 
 ![Checking permissions](./images/moderation.png)
 
-In the file /etc/sites-available/000-default.conf we also need to allow this new directory to be accesible. For that, we just have to write:
+In the file /etc/apache2/sites-available/000-default.conf we also need to allow this new directory to be accesible. For that, we just have to write:
 
 ```sh
 Alias /Tienda /var/www/Tienda
