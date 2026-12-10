@@ -12,7 +12,8 @@ define('BASE_PATH', __DIR__ . '/../');
 require_once BASE_PATH . '/autoloader.php';
 require_once BASE_PATH . '/config/config.php';
 require_once BASE_PATH . '/config/routes.php';
+require_once BASE_PATH . '/config/database_credentials.php';
 
-use Core\Router;
+require_once __DIR__ . '/../tests/bind_value.php';
 
-Router::dispatch();
+//Core\Router::dispatch();

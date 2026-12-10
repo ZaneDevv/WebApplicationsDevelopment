@@ -20,17 +20,36 @@ fi
 mkdir -p "$RUTA/public/assets"
 mkdir -p "$RUTA/src/Controllers"
 mkdir -p "$RUTA/src/Models"
+mkdir -p "$RUTA/src/Repositories"
 mkdir -p "$RUTA/src/Core"
-mkdir -p "$RUTA/src/sql"
+mkdir -p "$RUTA/src/Exceptions"
+mkdir -p "$RUTA/database"
+mkdir -p "$RUTA/seed"
 mkdir -p "$RUTA/tests"
 mkdir -p "$RUTA/config"
 mkdir -p "$RUTA/Views/error"
 mkdir -p "$RUTA/Views/Layout"
 
+# --- .gitignore --
+cat > "$RUTA/.gitignore" << 'IGNORE'
+/config/database_credentials.php
+IGNORE
+
 # --- config.php --
 cat > "$RUTA/config/config.php" << 'PHP'
 <?php
 
+PHP
+
+# --- config.php --
+cat > "$RUTA/config/database_credentials.php" << 'PHP'
+<?php
+
+define('DB_HOST', 'db');
+define('DB_USER', '');
+define('DB_PASSWORD', '');
+define('DB_DATABASE', '');
+define('DB_CHARSET', 'utf8mb4');
 PHP
 
 # --- routes.php --
