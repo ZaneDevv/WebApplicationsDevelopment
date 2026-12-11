@@ -17,8 +17,10 @@ function test_bind_param(PDO $conexion) : void
     // Primera consulta: categoría 1 (Portátiles).
     $stmt->execute();
     $portatiles = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
     // Cambiamos el valor de la variable.
     $categoriaId = 2;
+    
     // Segunda consulta: categoría 2 (Periféricos).
     $stmt->execute();
     $perifericos = $stmt->fetchAll(PDO::FETCH_ASSOC);
