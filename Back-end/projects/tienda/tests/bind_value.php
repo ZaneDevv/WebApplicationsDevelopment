@@ -1,16 +1,9 @@
 <?php
 
-$dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_DATABASE . ';charset=' . DB_CHARSET;
-$opciones = [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES => false,
-];
+require_once __DIR__ . '/helpers/show_list.php';
 
-try
+function test_bind_value(PDO $conexion) : void
 {
-    $conexion = new PDO($dsn, DB_USER, DB_PASSWORD, $opciones);
-
     $precioMaximo = 100;
     $categoriaId = 2;
 
@@ -28,20 +21,5 @@ try
 
     $productos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    echo '<ul>';
-
-    foreach ($productos as $fila)
-        echo '<li>('
-            . $fila['id'] . ') '
-            . htmlspecialchars($fila['nombre']) . ' - '
-            . number_format((float) $fila['precio'], 2, ',', '.')
-            . ' €</li>';
-    
-    echo '</ul>';
-}
-catch (PDOException $e)
-{
-    error_log('Error de conexión: ' . $e->getMessage());
-    http_response_code(500);
-    exit('Error crítico de conexión.');
+    show_list($productos);
 }
