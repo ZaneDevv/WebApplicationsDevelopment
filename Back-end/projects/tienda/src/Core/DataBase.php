@@ -118,6 +118,8 @@ final class DataBase
             return [];
 
         $response = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+
+        $this->statement->closeCursor();
         $this->statement = null;
 
         return $response;
@@ -131,6 +133,7 @@ final class DataBase
         $row = $this->statement->fetch();
         if ($row === false)
         {
+            $this->statement->closeCursor();
             $this->statement = null;
             return null;
         }
