@@ -41,11 +41,21 @@ final class DataBase
     // METHODS
     // ----------------------------------------------------------------------------------------
 
+    /**
+     * get_instance
+     *
+     * @return self
+     */
     public static function get_instance() : self
     {
         return is_null(self::$SINGLETON_INSTANCE) ? new self() : self::$SINGLETON_INSTANCE;
     }
 
+    /**
+     * connect
+     *
+     * @return PDO
+     */
     private function connect() : PDO
     {
         try
@@ -70,6 +80,13 @@ final class DataBase
         }
     }
 
+    /**
+     * execute
+     *
+     * @param string $query
+     * @param array $values
+     * @return void
+     */
     public function execute(string $query, array $values = []) : void
     {
         try
@@ -112,6 +129,11 @@ final class DataBase
         }
     }
 
+    /**
+     * fetch_all
+     *
+     * @return array
+     */
     public function fetch_all() : array
     {
         if (is_null($this->statement))
@@ -125,6 +147,11 @@ final class DataBase
         return $response;
     }
 
+    /**
+     * fetch_row
+     *
+     * @return array|null
+     */
     public function fetch_row() : array | null
     {
         if (is_null($this->statement))
@@ -133,7 +160,7 @@ final class DataBase
         $row = $this->statement->fetch();
         if ($row === false)
         {
-            $this->statement->closeCursor();
+            $this->statement->closeCursor();    
             $this->statement = null;
             return null;
         }
@@ -141,16 +168,31 @@ final class DataBase
         return $row;
     }
 
+    /**
+     * last_insert_id
+     *
+     * @return int
+     */
     public function last_insert_id() : int
     {
         return (int)$this->connection->lastInsertId();
     }
 
+    /**
+     * affected_rows
+     *
+     * @return int
+     */
     public function affected_rows() : int
     {
-        return $this->statement->rowCount();
+        return $this->statement ? $this->statement->rowCount() : 0;
     }
 
+    /**
+     * begin_transaction
+     *
+     * @return void
+     */
     public function begin_transaction()
     {
         try
@@ -163,6 +205,11 @@ final class DataBase
         }
     }
 
+    /**
+     * commit
+     *
+     * @return void
+     */
     public function commit() : void
     {
         try
@@ -175,6 +222,11 @@ final class DataBase
         }
     }
 
+    /**
+     * roll_back
+     *
+     * @return void
+     */
     public function roll_back() : void
     {
         try
@@ -187,13 +239,26 @@ final class DataBase
         }
     }
 
+    /**
+     * in_transaction
+     *
+     * @return bool
+     */
     public function in_transaction() : bool
     {
         return !is_null($this->connection) && $this->connection->inTransaction();
     }
 
+    /**
+     * close
+     *
+     * @return void
+     */
     public function close()
     {
+        $this->statement = null;
         $this->connection = null;
+        
+        self::$SINGLETON_INSTANCE = null;
     }
 }
