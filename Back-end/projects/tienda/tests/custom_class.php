@@ -82,4 +82,124 @@ echo 'T3. EXECUTING QUERIES PROPERLY' . PHP_EOL;
     
     echo ($n === count($categorias) ? 'OK' : 'FALLO') . ': fetchRow recorre todas las filas' . PHP_EOL;
 }
+echo PHP_EOL;
+
+// ----------------------------------------------------------------
+// TEST 4
+// ----------------------------------------------------------------
+
+echo 'T4. LAST_INSERT_IT & AFFECTED_ROWS' . PHP_EOL;
+{
+    $db->execute(
+        'INSERT INTO categorias (nombre, descripcion) VALUES (:n, :d)',
+        [
+            ':n' => ['value' => 'Prueba DataBase'],
+            ':d' => ['value' => null]
+        ]
+    );
+
+    $id = $db->last_insert_id();
+    echo ($id > 0 ? 'OK' : 'FALLO') . ': lastInsertId = ' . $id . PHP_EOL;
+    
+    $db->execute(
+        'UPDATE categorias SET descripcion = :d WHERE id = :id',
+        [
+            ':d' => ['value' => 'cambiada'],
+            ':id' => ['value' => $id]
+        ]
+    );
+    echo ($db->affected_rows() === 1 ? 'OK' : 'FALLO') . ': UPDATE afectó 1 fila' . PHP_EOL;
+    
+    $db->execute(
+        'UPDATE categorias SET descripcion = :d WHERE id = :id',
+        [
+            ':d' => ['value' => 'cambiada'],
+            ':id' => ['value' => $id]
+        ]
+    );
+    echo ($db->affected_rows() === 0 ? 'OK' : 'FALLO') . ': mismos valores = 0 filas' . PHP_EOL;
+
+    $db->execute(
+        'DELETE FROM categorias WHERE id = :id',
+        [
+            ':id' => ['value' => $id]
+        ]
+    );
+    echo ($db->affected_rows() === 1 ? 'OK' : 'FALLO') . ': DELETE afectó 1 fila' . PHP_EOL;
+}
+echo PHP_EOL;
+
+// ----------------------------------------------------------------
+// TEST 5
+// ----------------------------------------------------------------
+
+echo 'T5. TRANSACTIONS' . PHP_EOL;
+{
+    $db->begin_transaction();
+    echo ($db->in_transaction() ? 'OK' : 'FALLO') . ': hay transacción activa' . PHP_EOL;
+
+    $db->execute(
+        'INSERT INTO categorias (nombre) VALUES (:n)',
+        [
+            ':n' => ['value' => 'Temporal']
+        ]
+    );
+    $db->roll_back();
+    
+    $db->execute(
+        'SELECT id FROM categorias WHERE nombre = :n',
+        [
+            ':n' => ['value' => 'Temporal']
+        ]
+    );
+    echo ($db->fetch_all() === [] ? 'OK' : 'FALLO') . ': rollBack deshizo el INSERT' . PHP_EOL;
+    
+    $db->begin_transaction();
+    $db->execute(
+        'INSERT INTO categorias (nombre) VALUES (:n)',
+        [
+            ':n' => ['value' => 'Confirmada']
+        ]
+    );
+    $db->commit();
+    
+    $db->execute(
+        'SELECT id FROM categorias WHERE nombre = :n',
+        [
+            ':n' => ['value' => 'Confirmada']
+        ]
+    );
+    echo (count($db->fetch_all()) === 1 ? 'OK' : 'FALLO') . ': commit conservó el INSERT' . PHP_EOL;
+    
+    $db->execute(
+        'DELETE FROM categorias WHERE nombre = :n',
+        [
+            ':n' => ['value' => 'Confirmada']
+        ]
+    ); // limpieza
+}
+echo PHP_EOL;
+
+// ----------------------------------------------------------------
+// TEST 6
+// ----------------------------------------------------------------
+
+echo 'T6. CLOSING' . PHP_EOL;
+{
+    $db->close();
+    $nueva = DataBase::get_instance();
+    
+    echo ($nueva !== $db ? 'OK' : 'FALLO') . ': tras close() se crea una instancia nueva' . PHP_EOL;
+    
+    try
+    {
+        $db->execute('SELECT 1');
+        echo 'FALLO: la instancia cerrada debería lanzar excepción' . PHP_EOL;
+    }
+    catch (RuntimeException $e)
+    {
+        echo 'OK: ' . $e->getMessage() . PHP_EOL;
+    }
+}
+
 echo '</pre>';
