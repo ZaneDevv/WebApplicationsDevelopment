@@ -74,14 +74,17 @@ final class DataBase
     {
         try
         {
+            if (is_null($this->connection))
+                throw new RuntimeException('The connection is not set');
+            
             $this->statement = $this->connection->prepare($query);
             
             foreach ($values as $name => $data)
             {
-                if (!isset($data['value']))
+                if (!is_array($data) || !array_key_exists('value', $data))
                     throw new InvalidArgumentException('The ' . $name . ' parameter has no value set');
 
-                $type = match(gettype($data['value']))
+                $type = $values['type'] ?? match(gettype($data['value']))
                 {
                     'string' => PDO::PARAM_STR,
                     'int' => PDO::PARAM_INT,
@@ -102,6 +105,10 @@ final class DataBase
         catch (InvalidArgumentException $exception)
         {
             throw new InvalidArgumentException($exception->getMessage());
+        }
+        catch (RuntimeException $exception)
+        {
+            throw new RuntimeException($exception->getMessage());
         }
     }
 
@@ -129,5 +136,61 @@ final class DataBase
         }
 
         return $row;
+    }
+
+    public function last_insert_id() : int
+    {
+        return (int)$this->connection->lastInsertId();
+    }
+
+    public function affected_rows() : int
+    {
+        return $this->statement->rowCount();
+    }
+
+    public function begin_transaction()
+    {
+        try
+        {
+            $this->connection->beginTransaction();
+        }
+        catch (PDOException $exception)
+        {
+            throw new RuntimeException("Cannot create a transaction if the connection was not made yet");
+        }
+    }
+
+    public function commit() : void
+    {
+        try
+        {
+            $this->connection->commit();
+        }
+        catch (PDOException $exception)
+        {
+            throw new RuntimeException("It is not possible to commit if there is no transactions");
+        }
+    }
+
+    public function roll_back() : void
+    {
+        try
+        {
+            $this->connection->rollBack();
+        }
+        catch (PDOException $exception)
+        {
+            throw new RuntimeException("It is not possible to commit if there is no transactions");
+        }
+    }
+
+    public function in_transaction() : bool
+    {
+        return !is_null($this->connection) && $this->connection->inTransaction();
+    }
+
+    public function close()
+    {
+        $this->connection = null;
     }
 }
