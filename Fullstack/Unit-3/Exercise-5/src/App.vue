@@ -2,14 +2,8 @@
     JAVASCRIPT
 ------------------------------------------------------------------->
 
-<script>
-    export default
-    {
-        setup()
-        {
-            return {};
-        }
-    }
+<script setup>
+    import { RouterView } from 'vue-router';
 </script>
 
 <!-------------------------------------------------------------------
@@ -17,7 +11,19 @@
 ------------------------------------------------------------------->
 
 <template>
-    
+    <header>
+        <h1>My page</h1>
+
+        <nav>
+            <ol>
+                <li><router-link to="/page-1">Page 1</router-link></li>
+                <li><router-link to="/page-2/10">Page 2</router-link></li>
+            </ol>
+        </nav>
+    </header>
+    <main>
+        <RouterView/>
+    </main>
 </template>
 
 <!-------------------------------------------------------------------
