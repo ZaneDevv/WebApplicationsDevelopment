@@ -2,8 +2,10 @@
 
 declare(strict_types = 1);
 
-require_once BASE_PATH . '/src/Repository/ProductoRepositoryInterface.php';
-require_once BASE_PATH . '/src/Repository/ProductoRepository.php';
+require_once BASE_PATH . 'src/Repository/ProductoRepositoryInterface.php';
+require_once BASE_PATH . 'src/Repository/ProductoRepository.php';
+
+require_once BASE_PATH . 'src/Core/DataBase.php';
 
 $repo = new src\Repositories\ProductoRepository();
 $productos = $repo->findAllActivos();
