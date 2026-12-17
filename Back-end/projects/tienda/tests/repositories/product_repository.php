@@ -5,13 +5,13 @@ declare(strict_types = 1);
 require_once BASE_PATH . '/src/Repository/ProductoRepositoryInterface.php';
 require_once BASE_PATH . '/src/Repository/ProductoRepository.php';
 
-$repo = new Repositories\ProductoRepository();
+$repo = new src\Repositories\ProductoRepository();
 $productos = $repo->findAllActivos();
 
 echo '<pre>';
 
 echo (count($productos) >= 6 ? 'OK' : 'FALLO') . ': hay al menos 6 productos activos' . PHP_EOL;
-echo ($productos[0] instanceof Models\Producto ? 'OK' : 'FALLO') . ': devuelve objetos Producto' . PHP_EOL;
+echo ($productos[0] instanceof src\Models\Producto ? 'OK' : 'FALLO') . ': devuelve objetos Producto' . PHP_EOL;
 echo (is_string($productos[0]->precio) ? 'OK' : 'FALLO') . ': el DECIMAL llega como string' . PHP_EOL;
 
 $uno = $repo->findById($productos[0]->id);

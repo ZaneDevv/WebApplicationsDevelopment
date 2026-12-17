@@ -2,10 +2,10 @@
 
 declare(strict_types = 1);
 
-namespace Repositories;
+namespace src\Repositories;
 
-use Core\DataBase;
-use Models\Producto;
+use src\Core\DataBase;
+use src\Models\Producto;
 
 final class ProductoRepository implements ProductoRepositoryInterface
 {
