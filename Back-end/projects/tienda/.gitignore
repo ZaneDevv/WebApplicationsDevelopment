@@ -1,1 +1,3 @@
 /config/database_credentials.php
+/vendor
+.env

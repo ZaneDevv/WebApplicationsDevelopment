@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Core;
+namespace src\Core;
 
 use PDO;
 use PDOStatement;
@@ -22,18 +22,24 @@ final class DataBase
     private ?PDO $connection = null;
     private ?PDOStatement $statement = null;
 
+    private readonly string $host;
+    private readonly string $user;
+    private readonly string $password;
+    private readonly string $database;
+    private readonly string $charset;
+
     // ----------------------------------------------------------------------------------------
     // CONSTRUCTORS
     // ----------------------------------------------------------------------------------------
 
-    private function __construct(
-        private readonly string $host = DB_HOST,
-        private readonly string $user = DB_USER,
-        private readonly string $password = DB_PASSWORD,
-        private readonly string $database = DB_DATABASE,
-        private readonly string $charset = DB_CHARSET,
-    )
+    private function __construct()
     {
+        $this->host = $_ENV['DB_HOST'];
+        $this->user = $_ENV['DB_USER'];
+        $this->password = $_ENV['DB_PASSWORD'];
+        $this->database = $_ENV['DB_DATABASE'];
+        $this->charset = $_ENV['DB_CHARSET'] ?? 'utf8mb4';
+
         $this->connection = $this->connect();
     }
 

@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace Models;
+namespace src\Models;
 
 final class Producto
 {

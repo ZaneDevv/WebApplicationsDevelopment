@@ -1,6 +1,6 @@
 <?php
 
-use Core\DataBase;
+use src\Core\DataBase;
 
 echo '<pre>';
 
