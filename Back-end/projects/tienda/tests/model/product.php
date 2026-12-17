@@ -1,5 +1,7 @@
 <?php
 
+require_once BASE_PATH . 'src/Models/Producto.php';
+
 echo '<pre>';
 
 $p = new src\Models\Producto(null, 1, 'Prueba', null, '10.00', '8.50', 3);

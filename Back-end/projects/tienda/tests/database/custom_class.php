@@ -1,8 +1,10 @@
 <?php
 
-use src\Core\DataBase;
-
 echo '<pre>';
+
+require_once BASE_PATH . 'src/Core/DataBase.php';
+
+use src\Core\DataBase;
 
 // ----------------------------------------------------------------
 // TEST 1
