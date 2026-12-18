@@ -2,10 +2,12 @@
 
 declare(strict_types = 1);
 
-namespace src\Repositories;
+namespace App\Repositories;
 
-use src\Core\DataBase;
-use src\Models\Producto;
+require_once BASE_PATH . 'src/Repository/ProductoRepositoryInterface.php';
+
+use App\Core\DataBase;
+use App\Models\Producto;
 
 final class ProductoRepository implements ProductoRepositoryInterface
 {

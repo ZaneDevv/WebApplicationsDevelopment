@@ -2,9 +2,9 @@
 
 declare(strict_types = 1);
 
-namespace src\Repositories;
+namespace App\Repositories;
 
-use src\Models\Producto;
+use App\Models\Producto;
 
 interface ProductoRepositoryInterface
 {
