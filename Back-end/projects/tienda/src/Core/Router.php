@@ -1,8 +1,8 @@
 <?php
 
-namespace src\Core;
+namespace App\Core;
 
-use src\Controllers\ErrorController;
+use App\Controllers\ErrorController;
 
 /**
  * Enrutador de la aplicación.

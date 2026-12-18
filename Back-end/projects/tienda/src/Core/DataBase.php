@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace src\Core;
+namespace App\Core;
 
 use PDO;
 use PDOStatement;

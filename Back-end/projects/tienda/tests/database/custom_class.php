@@ -2,9 +2,7 @@
 
 echo '<pre>';
 
-require_once BASE_PATH . 'src/Core/DataBase.php';
-
-use src\Core\DataBase;
+use App\Core\DataBase;
 
 // ----------------------------------------------------------------
 // TEST 1
