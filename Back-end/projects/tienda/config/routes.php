@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Core\Router;
+use App\Core\Router;
 
-
+Router::add('GET', '/', [App\Controllers\ListaProductosController::class, 'mostrarProductosActivos']);
